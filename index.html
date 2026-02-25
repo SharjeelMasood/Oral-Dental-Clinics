@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Oral Dental Clinics | Riyadh | Premium Dental Care</title>
+    <!-- Font Awesome 6 (Free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+        }
+
+        /* 🎨 Professional Color Palette */
+        :root {
+            --primary: #0a3b5b;
+            /* Deep navy - trust */
+            --primary-light: #1e4f6e;
+            --secondary: #2c7da0;
+            /* Medical blue */
+            --accent: #61a5c2;
+            /* Soft sky blue */
+            --white: #ffffff;
+            --offwhite: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-600: #475569;
+            --text-dark: #0c2d4b;
+            --shadow: 0 20px 30px -10px rgba(0, 30, 60, 0.12), 0 6px 12px rgba(0, 20, 40, 0.06);
+            --border-radius: 32px;
+            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        body {
+            background-color: var(--offwhite);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 28px;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+
+        /* === HEADER (Sticky + Modern) === */
+        header {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+            padding: 0.8rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo-icon {
+            background: linear-gradient(145deg, var(--primary), var(--secondary));
+            width: 50px;
+            height: 50px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            box-shadow: 0 10px 18px -6px rgba(10, 59, 91, 0.4);
+        }
+
+        .clinic-name h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1.2;
+            letter-spacing: -0.02em;
+        }
+
+        .clinic-name span {
+            font-size: 0.75rem;
+            color: var(--secondary);
+            font-weight: 500;
+            letter-spacing: 1px;
+            background: rgba(44, 125, 160, 0.1);
+            padding: 2px 8px;
+            border-radius: 40px;
+        }
+
+        /* Desktop Menu */
+        .desktop-menu {
+            display: flex;
+            gap: 2.2rem;
+            align-items: center;
+        }
+
+        .desktop-menu a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 0.98rem;
+            transition: 0.25s;
+            position: relative;
+            padding: 4px 0;
+        }
+
+        .desktop-menu a:hover {
+            color: var(--secondary);
+        }
+
+        .desktop-menu a.active {
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        .desktop-menu a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 2.5px;
+            background: var(--secondary);
+            border-radius: 4px;
+        }
+
+        /* Mobile Toggle */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            color: var(--primary);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .menu-toggle:hover {
+            color: var(--secondary);
+        }
+
+        .mobile-nav {
+            display: none;
+            width: 100%;
+            background: var(--white);
+            margin-top: 1.2rem;
+            border-radius: 28px;
+            padding: 1.5rem;
+            flex-direction: column;
+            gap: 1.2rem;
+            box-shadow: var(--shadow);
+            animation: slideDown 0.3s ease-out;
+        }
+
+        .mobile-nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            padding: 0.6rem 1rem;
+            border-radius: 40px;
+            background: var(--gray-100);
+            transition: 0.2s;
+        }
+
+        .mobile-nav a:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* === SECTION STYLES === */
+        section {
+            padding: 5rem 0;
+            scroll-margin-top: 80px;
+        }
+
+        .section-title {
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 2.5rem;
+            position: relative;
+            line-height: 1.2;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -14px;
+            left: 0;
+            width: 100px;
+            height: 5px;
+            background: linear-gradient(to right, var(--secondary), var(--accent));
+            border-radius: 8px;
+        }
+
+        .text-center .section-title::after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .grid-2,
+        .grid-3,
+        .grid-4 {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .grid-3 {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .grid-4 {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 32px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 40px -12px rgba(10, 59, 91, 0.25);
+        }
+
+        .icon-lg {
+            font-size: 2.8rem;
+            color: var(--secondary);
+            margin-bottom: 1.2rem;
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px 38px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1.05rem;
+            cursor: pointer;
+            transition: 0.25s;
+            display: inline-block;
+            text-decoration: none;
+            box-shadow: 0 10px 20px -8px rgba(10, 59, 91, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn i {
+            margin-left: 8px;
+        }
+
+        .btn:hover {
+            background: var(--primary-light);
+            transform: scale(1.03);
+            box-shadow: 0 18px 25px -8px #0a3b5b;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* === HERO === */
+        .hero {
+            background: radial-gradient(circle at 80% 30%, #e6f2f9 0%, #ffffff 70%);
+            border-radius: 0 0 60px 60px;
+            padding: 2rem 0 4rem;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+        }
+
+        .hero-text h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-text p {
+            font-size: 1.3rem;
+            color: var(--gray-600);
+            margin-bottom: 2.5rem;
+            max-width: 500px;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 40px;
+            box-shadow: var(--shadow);
+            border: 4px solid white;
+        }
+
+        /* === ABOUT SECTION (NEW) === */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-img img {
+            border-radius: 40px 40px 40px 200px;
+            box-shadow: 30px 30px 0 -10px var(--accent);
+            width: 100%;
+        }
+
+        .stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .stat-item h3 {
+            font-size: 2.2rem;
+            color: var(--secondary);
+        }
+
+        /* === SERVICES === */
+        .service-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 24px;
+            margin-bottom: 1rem;
+        }
+
+        /* === DOCTORS === */
+        .doctor-img {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--accent);
+            margin: 0 auto 1.2rem;
+        }
+
+        /* === GALLERY === */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 32px;
+            height: 240px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.07);
+        }
+
+        /* === TESTIMONIALS === */
+        .testimonial-card {
+            background: var(--primary);
+            color: white;
+            padding: 2.5rem;
+            border-radius: 40px;
+            position: relative;
+        }
+
+        .testimonial-card img {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            border: 3px solid white;
+            margin-bottom: 1rem;
+        }
+
+        .stars {
+            color: #fbbf24;
+            font-size: 1.2rem;
+            margin: 0.8rem 0;
+        }
+
+        /* === CONTACT === */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 2.5rem;
+        }
+
+        .contact-info {
+            background: var(--white);
+            border-radius: 40px;
+            padding: 2.5rem;
+        }
+
+        .info-item {
+            display: flex;
+            gap: 1rem;
+            margin: 2rem 0;
+            align-items: center;
+        }
+
+        .info-item i {
+            font-size: 1.8rem;
+            color: var(--secondary);
+            width: 40px;
+        }
+
+        /* === FOOTER with SOCIAL COLUMN === */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 4rem 5% 2rem;
+            border-radius: 60px 60px 0 0;
+            margin-top: 3rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.2fr;
+            /* fourth column for social */
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-col p,
+        .footer-col a {
+            color: #d1e0f0;
+            text-decoration: none;
+            line-height: 2;
+        }
+
+        .footer-col a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .social-links-column {
+            display: flex;
+            flex-direction: column;
+            /* COLUMN mein social links */
+            gap: 1rem;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.08);
+            padding: 10px 16px;
+            border-radius: 50px;
+            transition: 0.2s;
+            color: white;
+            text-decoration: none;
+        }
+
+        .social-link i {
+            font-size: 1.6rem;
+            width: 32px;
+        }
+
+        .social-link:hover {
+            background: var(--secondary);
+            transform: translateX(5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2.5rem;
+            border-top: 1px solid #2d5975;
+            color: #b6d0e6;
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 1000px) {
+            .grid-4 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 800px) {
+            .desktop-menu {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .grid-3 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .grid-2,
+            .grid-3,
+            .grid-4,
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .stats {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        /* animations on scroll (simple) */
+        .fade-up {
+            animation: fadeUp 0.8s both;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ========== HEADER ========== -->
+    <header>
+        <div class="logo-area">
+            <div class="logo-icon"><i class="fas fa-tooth"></i></div>
+            <div class="clinic-name">
+                <h2>Oral Dental Clinics</h2>
+                <span>Riyadh · Jeddah</span>
+            </div>
+        </div>
+        <nav class="desktop-menu">
+            <a href="#home" class="active">Home</a>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#doctors">Doctors</a>
+            <a href="#testimonials">Reviews</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#contact">Contact</a>
+        </nav>
+        <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+        <nav class="mobile-nav" id="mobileNav">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#doctors">Doctors</a>
+            <a href="#testimonials">Reviews</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- SECTION 1: HERO (with live image) -->
+        <section id="home" class="hero">
+            <div class="container hero-content">
+                <div class="hero-text fade-up">
+                    <h1>Beyond <br>Perfect Smiles</h1>
+                    <p>Experience world-class dentistry in the heart of Riyadh. Advanced, gentle, and personalized.</p>
+                    <a href="#contact" class="btn">Book now <i class="fas fa-calendar-check"></i></a>
+                    <a href="#services" class="btn btn-outline" style="margin-left: 1rem;">Explore</a>
+                </div>
+                <div class="hero-image">
+                    <!-- Live image from Unsplash (dental clinic) -->
+                    <img src="https://media.oralhealthgroup.com/uploads/2020/02/ISCS-press-image-sinius.jpg"
+                        alt="Modern dental clinic" loading="lazy">
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: ABOUT US (NEW) -->
+        <section id="about">
+            <div class="container about-grid">
+                <div class="about-img fade-up">
+                    <img src="https://images.takeshape.io/f1ba446a-c0cf-4882-b0c9-50298f143ec2/dev/c471d38b-04c5-4f76-a1e8-ee47c1e6d0e2/partnershiptrustandethic_556026.jpg?auto=compress%2Cformat&crop=center"
+                        alt="Doctor and patient" loading="lazy">
+                </div>
+                <div>
+                    <h2 class="section-title">About Oral Dental</h2>
+                    <p style="font-size: 1.2rem; margin-bottom: 1.5rem;">Since 2008, we've been transforming smiles with
+                        cutting-edge technology and compassionate care. Our Riyadh clinic is equipped with the latest
+                        CAD/CAM, 3D imaging, and sterilization standards.</p>
+                    <p>We believe in preventive, minimally invasive dentistry. All our specialists are Saudi Board
+                        certified and continuously trained.</p>
+                    <div class="stats">
+                        <div class="stat-item">
+                            <h3>15+</h3>
+                            <p>Years Trust</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>12k+</h3>
+                            <p>Happy Patients</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>4.9★</h3>
+                            <p>Google Rating</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: SERVICES (with images) -->
+        <section id="services">
+            <div class="container">
+                <h2 class="section-title">Our Specialties</h2>
+                <div class="grid-3">
+                    <div class="card"><img class="service-img"
+                            src="https://images.unsplash.com/photo-1588776814546-daab30f310ce?w=400&auto=format&fit=crop"
+                            alt="Cleaning">
+                        <h3>Teeth Cleaning</h3>
+                        <p>Ultrasonic scaling & air-flow</p>
+                    </div>
+                    <div class="card"><img class="service-img"
+                            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTG75Zv4JMnN0PwFCA4jIzRL5HOx0sa6kDOYQ&s"
+                            alt="Whitening">
+                        <h3>Laser Whitening</h3>
+                        <p>1-hour session</p>
+                    </div>
+                    <div class="card"><img class="service-img"
+                            src="https://www.fda.gov/files/dental-implant-system.jpg"
+                            alt="Implant">
+                        <h3>Dental Implants</h3>
+                        <p>Straumann & Nobel</p>
+                    </div>
+                    <div class="card"><img class="service-img"
+                            src="https://images.squarespace-cdn.com/content/v1/5634c78fe4b06374b2db01f7/1600419198908-M38YZGGFYKW25T231JH7/invisalign-vs-braces.jpg"
+                            alt="Ortho">
+                        <h3>Invisalign</h3>
+                        <p>Clear aligners</p>
+                    </div>
+                    <div class="card"><img class="service-img"
+                            src="https://dentalclinictoronto.dentist/wp-content/uploads/2024/12/New-Project-2024-12-03T150141.005.jpg"
+                            alt="Pediatric">
+                        <h3>Kids Dentistry</h3>
+                        <p>Fear-free environment</p>
+                    </div>
+                    <div class="card"><img class="service-img"
+                            src="https://www.ideadentalclinic.com/en/wp-content/uploads/2022/09/zirconium-crown-turkey.webp"
+                            alt="Crowns">
+                        <h3>Zirconia Crowns</h3>
+                        <p>CAD/CAM in 1 day</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: DOCTORS (live images) -->
+        <section id="doctors">
+            <div class="container">
+                <h2 class="section-title">Meet Your Specialists</h2>
+                <div class="grid-3">
+                    <div class="card doctor-card"><img class="doctor-img"
+                            src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400&auto=format&fit=crop"
+                            alt="Dr. Nora">
+                        <h3>Dr. Nora Al-Saud</h3>
+                        <p>Orthodontist, BDS, MOrth</p>
+                    </div>
+                    <div class="card doctor-card"><img class="doctor-img"
+                            src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&auto=format&fit=crop"
+                            alt="Dr. Ahmed">
+                        <h3>Dr. Ahmed Khan</h3>
+                        <p>Implantologist, MSc</p>
+                    </div>
+                    <div class="card doctor-card"><img class="doctor-img"
+                            src="https://www.mysmileviewdental.com/images/dr-lina.jpg"
+                            alt="Dr. Lina">
+                        <h3>Dr. Lina Al-Otaibi</h3>
+                        <p>Pediatric specialist</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 5: TESTIMONIALS -->
+        <section id="testimonials">
+            <div class="container">
+                <h2 class="section-title">Patient Stories</h2>
+                <div class="grid-2">
+                    <div class="testimonial-card"><img
+                            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop"
+                            alt="Fahad">
+                        <p>"Very professional team. My implants feel completely natural."</p>
+                        <div class="stars">★★★★★</div>
+                        <h4>— Fahad Al-Otaibi</h4>
+                    </div>
+                    <div class="testimonial-card"><img
+                            src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&auto=format&fit=crop"
+                            alt="Sarah">
+                        <p>"My kids actually beg to come here. Amazing with children!"</p>
+                        <div class="stars">★★★★★</div>
+                        <h4>— Sarah M.</h4>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: GALLERY (live images) -->
+        <section id="gallery">
+            <div class="container">
+                <h2 class="section-title">Clinic Tour</h2>
+                <div class="gallery-grid">
+                    <div class="gallery-item"><img
+                            src="https://skvindia.com/wp-content/uploads/2024/10/R%D0%B5c%D0%B5ption-cover.webp"
+                            alt="Reception"></div>
+                    <div class="gallery-item"><img
+                            src="https://www.a-dec.com/-/media/adecdotcom/gallery/dental-operatories/a-dec-400-dental-operatory-inspire-diplomat-blue.jpg?h=650&iar=0&w=1000&rev=9dc32178174d45668cc93963d755cb48&hash=667036A72C5E0AFCC4C6365C370E9D58"
+                            alt="Operatory"></div>
+                    <div class="gallery-item"><img
+                            src="https://www.chesterwellnesscentre.co.uk/wp-content/uploads/2023/02/Selecting-Wellness-Treatment-Rooms.jpg"
+                            alt="Treatment room"></div>
+                    <div class="gallery-item"><img
+                            src="https://media.oralhealthgroup.com/uploads/2021/05/0019_eventgraphers_07142.jpeg"
+                            alt="Lobby"></div>
+                    <div class="gallery-item"><img
+                            src="https://media.istockphoto.com/id/2198456541/photo/nurse-sterilizing-medical-instruments-in-autoclave-in-clinic.jpg?s=612x612&w=0&k=20&c=8aD3nExZowUhGFuJ2fgrc5yZ4D-C1szhCCa5wKs37yA="
+                            alt="Sterilization"></div>
+                    <div class="gallery-item"><img
+                            src="https://images.unsplash.com/photo-1588776814546-daab30f310ce?w=600&auto=format&fit=crop"
+                            alt="Consultation"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 7: CONTACT + INFO -->
+        <section id="contact">
+            <div class="container">
+                <h2 class="section-title">Book Your Visit</h2>
+                <div class="contact-grid">
+                    <div class="contact-form" style="background: white; border-radius: 40px; padding: 2.5rem;">
+                        <form id="contactForm">
+                            <div class="form-group" style="margin-bottom: 1.2rem;"><input type="text"
+                                    placeholder="Full Name" style="width:100%; padding:1rem;"></div>
+                            <div class="form-group" style="margin-bottom: 1.2rem;"><input type="email"
+                                    placeholder="Email" style="width:100%; padding:1rem;"></div>
+                            <div class="form-group" style="margin-bottom: 1.2rem;"><input type="tel" placeholder="Phone"
+                                    style="width:100%; padding:1rem;"></div>
+                            <div class="form-group" style="margin-bottom: 1.2rem;"><textarea rows="4"
+                                    placeholder="Your message..."
+                                    style="width:100%; padding:1rem; border-radius:30px;"></textarea></div>
+                            <button type="submit" class="btn"
+                                onclick="alert('Thank you! We will contact you soon (demo).'); return false;">Send
+                                Inquiry <i class="fas fa-paper-plane"></i></button>
+                        </form>
+                    </div>
+                    <div class="contact-info">
+                        <h3 style="color: var(--primary); margin-bottom: 2rem;">📍 Visit Us</h3>
+                        <div class="info-item"><i class="fas fa-map-pin"></i> <span>Olaya Tower, Riyadh 11564</span>
+                        </div>
+                        <div class="info-item"><i class="fas fa-phone-alt"></i> <span>+966 11 234 5678</span></div>
+                        <div class="info-item"><i class="fas fa-envelope"></i> <span>care@oralclinics.sa</span></div>
+                        <div class="info-item"><i class="fas fa-clock"></i> <span>Sat-Thu: 9am - 9pm</span></div>
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3624.547405761625!2d46.67568631500148!3d24.713512384119!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjTCsDQyJzQ4LjYiTiA0NsKwNDAnNDQuMCJF!5e0!3m2!1sen!2ssa!4v1620000000000"
+                            width="100%" height="180" style="border:0; border-radius: 28px;" allowfullscreen=""
+                            loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- SECTION 8: FOOTER (social in column) -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3 style="margin-bottom: 1rem;">Oral Dental Clinics</h3>
+                <p>Excellence in dentistry since 2008. Your trusted partner for healthy smiles in Riyadh.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <a href="#about">About Us</a>
+                <a href="#services">Services</a>
+                <a href="#doctors">Doctors</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+                <a href="#">Careers</a>
+            </div>
+            <div class="footer-col">
+                <h4>Connect with us</h4>
+                <div class="social-links-column"> <!-- COLUMN LAYOUT -->
+                    <a href="#" class="social-link"><i class="fab fa-facebook"></i> Facebook</a>
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i> Instagram</a>
+                    <a href="#" class="social-link"><i class="fab fa-x-twitter"></i> X (Twitter)</a>
+                    <a href="#" class="social-link"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                    <a href="#" class="social-link"><i class="fab fa-snapchat"></i> Snapchat</a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>© 2025 Oral Dental Clinics — Demo Website. All images from Unsplash.</p>
+        </div>
+    </footer>
+
+    <!-- Mobile toggle script -->
+    <script>
+        const toggleBtn = document.getElementById('menuToggle');
+        const mobileNav = document.getElementById('mobileNav');
+        toggleBtn.addEventListener('click', () => {
+            mobileNav.style.display = mobileNav.style.display === 'flex' ? 'none' : 'flex';
+        });
+        document.querySelectorAll('.mobile-nav a').forEach(link => {
+            link.addEventListener('click', () => { mobileNav.style.display = 'none'; });
+        });
+    </script>
+
+    <!-- Optional smooth scroll -->
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</body>
+
+</html>
